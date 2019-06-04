@@ -28,7 +28,7 @@ enum Phase {
 
 // 座位信息
 message Seat {
-    string name = 1;                // 选手昵称
+    int32 uid = 1;                  // 选手UID
     bool is_bot = 2;                // 机器人标志
     float balance = 3;              // 筹码余额
     SeatStatus status = 4;          // 座位状态
@@ -44,18 +44,18 @@ message Table {
 }
 
 message Pocket {
-    string name = 1;                // 选手昵称
+    int32 uid = 1;                  // 选手UID
     fixed32 pocket = 2;             // 选手手牌
 }
 
 message Action {
-    string name = 1;                // 选手昵称
+    int32 uid = 1;                  // 选手UID
     ActionType type = 2;            // 操作类型, 弃牌、跟注、下注、加注、全下等
     float amount = 3;               // 操作筹码数量
 }
 
 message RequestAction {
-    string name = 1;                // 选手类型
+    int32 uid = 1;                  // 选手UID
     int32 duration = 2;             // 思考时间, 这个由调度系统来实现, 可以去掉也可以传0
 }
 
