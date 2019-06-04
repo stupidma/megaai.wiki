@@ -1,2 +1,2 @@
-`if a then {`
-`}`
+`if a then {
+}`
