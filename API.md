@@ -38,7 +38,7 @@ message Seat {
 
 message Table {
     repeated Seat seats = 1;        // 座位信息
-    repeated bytes board = 2;       // 公共牌信息，共5张牌
+    bytes community = 2;       // 公共牌信息，共5张牌
     Phase phase = 3;                // 牌局阶段
     float pot = 4;                  // 底池数量
 }
