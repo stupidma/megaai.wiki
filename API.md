@@ -87,3 +87,41 @@ message FromBot {
     }
 }
 ```
+
+On the wire, only messages `FromBot` and `ToBot` are transmitted. These messages should be prefixed by their length as a big-endian short integer.
+
+Here's some example code for a ToBot message:
+
+```kotlin
+        val human = PokerProtos.Seat.newBuilder()
+            .setUid(1)
+            .setIsBot(false)
+            .setBalance(10000.0)
+            .setInpot(25.0)
+            .setInCurrentPot(25.0)
+            .setStatus(PokerProtos.SeatStatus.PLAYING)
+            .build()
+        val bot = PokerProtos.Seat.newBuilder()
+            .setUid(2)
+            .setIsBot(true)
+            .setBalance(10000.0)
+            .setInpot(50.0)
+            .setInCurrentPot(50.0)
+            .setStatus(PokerProtos.SeatStatus.PLAYING)
+            .build()
+        val empty = PokerProtos.Seat.newBuilder().setUid(0).build()
+        val seats = listOf(human, bot, empty, empty, empty, empty, empty, empty, empty, empty)
+
+        val table = PokerProtos.Table.newBuilder()
+            .addAllSeats(seats)
+            .setCommunity(ByteString.EMPTY)
+            .setPhase(PokerProtos.Phase.PREFLOP)
+            .setPot(75.0)
+        val tobot = PokerProtos.ToBot.newBuilder()
+            .setTable(table)
+            .build()
+        val ba = tobot.toByteArray()
+        output.writeShort(ba.size.toShort())
+        output.writeFully(ba, 0, ba.size)
+```
+
