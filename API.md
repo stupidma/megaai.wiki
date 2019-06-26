@@ -30,17 +30,17 @@ enum Phase {
 message Seat {
     int32 uid = 1;                  // 选手UID
     bool is_bot = 2;                // 机器人标志
-    float balance = 3;              // 筹码余额
+    double balance = 3;              // 筹码余额
     SeatStatus status = 4;          // 座位状态
-    float inpot = 5;                // 当前座位选手在当前手牌中总投入筹码数量
-    float in_current_pot = 6;       // 当前座位选手，在当前手牌中的当前一轮，投入的筹码数量
+    double inpot = 5;                // 当前座位选手在当前手牌中总投入筹码数量
+    double in_current_pot = 6;       // 当前座位选手，在当前手牌中的当前一轮，投入的筹码数量
 }
 
 message Table {
     repeated Seat seats = 1;        // 座位信息
     bytes community = 2;            // 公共牌信息，共5张牌
     Phase phase = 3;                // 牌局阶段
-    float pot = 4;                  // 底池数量
+    double pot = 4;                  // 底池数量
 }
 
 message Pocket {
@@ -51,7 +51,7 @@ message Pocket {
 message Action {
     int32 uid = 1;                  // 选手UID
     ActionType type = 2;            // 操作类型, 弃牌、跟注、下注、加注、全下等
-    float amount = 3;               // 操作筹码数量
+    double amount = 3;               // 操作筹码数量
 }
 
 message RequestAction {
@@ -61,7 +61,7 @@ message RequestAction {
 
 message Hand {
     Pocket pocket = 1;              // 口袋信息，包含昵称和手牌
-    float winnings = 2;             // 比牌时，当前手牌赢取的筹码数量, 需要确认时报包含选手自身的筹码数量
+    double winnings = 2;             // 比牌时，当前手牌赢取的筹码数量, 需要确认时报包含选手自身的筹码数量
 }
 
 message Showdown {
@@ -77,6 +77,7 @@ message ToBot {
         Pocket pocket = 5;                  // 口袋信息
         RequestAction request_action = 6;   // 请求动作
         bytes community = 7;                // 下一轮公共牌
+        Showdown show_down = 8;             // 结束信息
     }
 }
 
